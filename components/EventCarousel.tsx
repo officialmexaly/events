@@ -1,9 +1,11 @@
+"use client";
+
 import React, { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { Event } from '../data/events';
-import { EventCard } from './EventCard';
-import { Button } from './ui/Button';
+import Link from 'next/link';
+import { Event } from '@/data/events';
+import { EventCard } from '@/components/EventCard';
+import { Button } from '@/components/ui/Button';
 type EventCarouselProps = {
   title: string;
   eyebrow: string;
@@ -38,7 +40,7 @@ export function EventCarousel({
             variant="outline"
             onClick={() => scroll('left')}
             aria-label={`Previous ${title} events`}>
-            
+
             <ChevronLeft size={17} />
           </Button>
           <Button
@@ -46,7 +48,7 @@ export function EventCarousel({
             variant="outline"
             onClick={() => scroll('right')}
             aria-label={`Next ${title} events`}>
-            
+
             <ChevronRight size={17} />
           </Button>
         </div>
@@ -55,12 +57,12 @@ export function EventCarousel({
         ref={railRef}
         className="mt-7 flex snap-x gap-5 overflow-x-auto pb-3 [scrollbar-width:thin]"
         aria-label={`${title} event carousel`}>
-        
+
         {events.map((event) =>
         <div
           key={event.id}
           className="w-[285px] shrink-0 snap-start sm:w-[320px]">
-          
+
             <EventCard event={event} />
           </div>
         )}
@@ -74,9 +76,9 @@ export function EventCarousel({
         </Button>
       </div>
       <Link
-        to={browseTo}
+        href={browseTo}
         className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-slate-950">
-        
+
         Browse all {title.toLowerCase()} <ChevronRight size={16} />
       </Link>
     </section>);

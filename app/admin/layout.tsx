@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react';
 import {
   CalendarDays,
@@ -7,11 +9,16 @@ import {
   ShieldCheck,
   X } from
 'lucide-react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
-import { AdminProvider } from './AdminProvider';
-import { adminGroups } from './adminConfig';
-import { Button } from './ui/Button';
-export function AdminShell() {
+import Link from 'next/link';
+import { AdminProvider } from '@/components/AdminProvider';
+import { adminGroups } from '@/components/adminConfig';
+import { NavLink } from '@/components/NavLink';
+import { Button } from '@/components/ui/Button';
+export default function AdminLayout({
+  children
+}: {
+  children: React.ReactNode;
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
   return (
     <AdminProvider>
@@ -28,13 +35,13 @@ export function AdminShell() {
               'Close organizer navigation' :
               'Open organizer navigation'
               }>
-              
+
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </Button>
             <Link
-              to="/admin"
+              href="/admin"
               className="flex items-center gap-2 font-semibold tracking-tight">
-              
+
               <span className="flex size-8 items-center justify-center rounded-lg bg-orange-500">
                 <CalendarDays size={17} />
               </span>
@@ -48,18 +55,18 @@ export function AdminShell() {
             <span className="hidden text-sm text-slate-400 md:inline">
               Organizer workspace
             </span>
-            <Link to="/admin/events/new">
+            <Link href="/admin/events/new">
               <Button
                 size="sm"
                 className="bg-orange-500 text-white hover:bg-orange-600">
-                
+
                 <Plus size={15} /> Create event
               </Button>
             </Link>
             <button
               className="flex items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-white/10"
               aria-label="Open organizer account menu">
-              
+
               <span className="flex size-7 items-center justify-center rounded-full bg-violet-400 text-xs font-semibold text-slate-950">
                 SN
               </span>
@@ -71,11 +78,11 @@ export function AdminShell() {
         <div className="flex">
           <aside
             className={`${mobileOpen ? 'fixed inset-x-0 top-16 z-40 block' : 'hidden'} max-h-[calc(100vh-64px)] overflow-y-auto border-b border-slate-200 bg-white p-3 lg:sticky lg:top-16 lg:block lg:h-[calc(100vh-64px)] lg:w-72 lg:shrink-0 lg:border-b-0 lg:border-r`}>
-            
+
             <nav
               className="grid gap-4"
               aria-label="Organizer workspace navigation">
-              
+
               {adminGroups.map((group) =>
               <div key={group.label}>
                   <p className="px-3 text-[11px] font-semibold uppercase tracking-widest text-slate-400">
@@ -93,7 +100,7 @@ export function AdminShell() {
                         className={({ isActive }) =>
                         `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium ${isActive ? 'bg-slate-950 text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950'}`
                         }>
-                        
+
                           <Icon size={17} />
                           {item.label}
                         </NavLink>);
@@ -114,9 +121,7 @@ export function AdminShell() {
               </p>
             </div>
           </aside>
-          <div className="min-w-0 flex-1">
-            <Outlet />
-          </div>
+          <div className="min-w-0 flex-1">{children}</div>
         </div>
       </div>
     </AdminProvider>);

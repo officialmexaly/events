@@ -1,5 +1,7 @@
+"use client";
+
 import React, { useMemo, useState, createContext, useContext } from 'react';
-import { events } from '../data/events';
+import { events } from '@/data/events';
 export type AdminEntity =
 'events' |
 'ticket-types' |

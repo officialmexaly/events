@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useRef } from 'react';
 import {
   motion,
@@ -58,14 +60,14 @@ export function ParallaxScene({
     <div
       ref={ref}
       className={`relative overflow-hidden [perspective:1000px] ${className}`}>
-      
+
       <motion.span
         style={{
           y: backLayerY
         }}
         className="absolute -left-16 top-10 size-64 rounded-full border border-white/20 bg-orange-400/15"
         aria-hidden="true" />
-      
+
       <motion.img
         src={image}
         alt={alt}
@@ -77,14 +79,14 @@ export function ParallaxScene({
           transformStyle: 'preserve-3d'
         }}
         className="h-[122%] w-full object-cover will-change-transform" />
-      
+
       <motion.span
         style={{
           y: frontLayerY
         }}
         className="absolute -right-20 top-1/4 size-56 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm"
         aria-hidden="true" />
-      
+
       <span className="absolute inset-0 bg-slate-950/40" aria-hidden="true" />
     </div>);
 

@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import {
   ArrowUp,
@@ -6,7 +8,7 @@ import {
   Linkedin,
   Twitter } from
 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 const footerLinks = [
 {
   label: 'Discover events',
@@ -53,7 +55,7 @@ export function SiteFooter() {
               href="#"
               className="flex size-9 items-center justify-center rounded-full border border-white/15 text-slate-200 hover:bg-white/10"
               aria-label="Gatherly social channel">
-              
+
                 <Icon size={16} />
               </a>
             )}
@@ -67,16 +69,16 @@ export function SiteFooter() {
             {footerLinks.map((link) =>
             <Link
               key={link.to}
-              to={link.to}
+              href={link.to}
               className="text-sm text-slate-300 hover:text-white">
-              
+
                 {link.label}
               </Link>
             )}
             <Link
-              to="/admin"
+              href="/admin"
               className="text-sm text-slate-300 hover:text-white">
-              
+
               Organizer workspace
             </Link>
           </nav>
@@ -93,7 +95,7 @@ export function SiteFooter() {
             type="button"
             onClick={scrollTop}
             className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-orange-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300">
-            
+
             Back to top <ArrowUp size={16} />
           </button>
         </div>

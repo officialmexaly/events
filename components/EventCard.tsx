@@ -1,8 +1,8 @@
 import React from 'react';
 import { ArrowUpRight, MapPin, Users } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { Event, formatNaira } from '../data/events';
-import { Badge } from './ui/Badge';
+import Link from 'next/link';
+import { Event, formatNaira } from '@/data/events';
+import { Badge } from '@/components/ui/Badge';
 type EventCardProps = {
   event: Event;
 };
@@ -11,18 +11,18 @@ export function EventCard({ event }: EventCardProps) {
   return (
     <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
       <Link
-        to={`/events/${event.id}`}
+        href={`/events/${event.id}`}
         className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950">
-        
+
         <div className="relative aspect-[16/10] overflow-hidden">
           <img
             src={event.image}
             alt={event.imageAlt}
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-          
+
           <Badge
             className={`absolute left-3 top-3 border-0 ${event.accent} text-white`}>
-            
+
             {event.category}
           </Badge>
           <span className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full bg-white/90 text-slate-950 backdrop-blur">

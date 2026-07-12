@@ -31,7 +31,7 @@ export function QRCode({ size = 'large' }: QRCodeProps) {
       aria-label="Ticket QR code"
       role="img"
       className={`grid grid-cols-[repeat(21,minmax(0,1fr))] gap-px bg-white ${size === 'large' ? 'w-40 p-2' : 'w-16 p-1'}`}>
-      
+
       {cells.flatMap((row, rowIndex) =>
       row.
       split('').

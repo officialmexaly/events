@@ -1,11 +1,13 @@
+"use client";
+
 import React, { useMemo, useState } from 'react';
 import { Download, Plus, Search, Trash2 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import { AdminEntity, AdminRecord, useAdminData } from './AdminProvider';
-import { entityMeta } from './adminConfig';
-import { Badge } from './ui/Badge';
-import { Button } from './ui/Button';
-import { Input } from './ui/Input';
+import { useRouter } from 'next/navigation';
+import { AdminEntity, AdminRecord, useAdminData } from '@/components/AdminProvider';
+import { entityMeta } from '@/components/adminConfig';
+import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
 import {
   Table,
   TableBody,
@@ -13,12 +15,12 @@ import {
   TableHead,
   TableHeader,
   TableRow } from
-'./ui/Table';
+'@/components/ui/Table';
 type AdminDataTableProps = {
   entity: AdminEntity;
 };
 export function AdminDataTable({ entity }: AdminDataTableProps) {
-  const navigate = useNavigate();
+  const router = useRouter();
   const { records, createRecord, deleteRecord } = useAdminData();
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<string[]>([]);
@@ -43,7 +45,7 @@ export function AdminDataTable({ entity }: AdminDataTableProps) {
       status: 'Draft',
       value: '—'
     });
-    navigate(`/admin/${entity}/${id}`);
+    router.push(`/admin/${entity}/${id}`);
   }
   function deleteSelected() {
     selected.forEach((id) => deleteRecord(entity, id));
@@ -56,7 +58,7 @@ export function AdminDataTable({ entity }: AdminDataTableProps) {
           <Search
             size={16}
             className="absolute left-3 top-2.5 text-slate-400" />
-          
+
           <Input
             value={query}
             onChange={(event) => {
@@ -65,7 +67,7 @@ export function AdminDataTable({ entity }: AdminDataTableProps) {
             }}
             className="pl-9"
             placeholder={`Search ${meta.plural.toLowerCase()}`} />
-          
+
         </label>
         <div className="flex gap-2">
           {selected.length > 0 &&
@@ -99,7 +101,7 @@ export function AdminDataTable({ entity }: AdminDataTableProps) {
                   []
                 )
                 } />
-              
+
             </TableHead>
             <TableHead>Name</TableHead>
             <TableHead>Status</TableHead>
@@ -120,7 +122,7 @@ export function AdminDataTable({ entity }: AdminDataTableProps) {
             current.filter((id) => id !== record.id)
             )
             }
-            onOpen={() => navigate(`/admin/${entity}/${record.id}`)} />
+            onOpen={() => router.push(`/admin/${entity}/${record.id}`)} />
 
           )}
         </TableBody>
@@ -139,7 +141,7 @@ export function AdminDataTable({ entity }: AdminDataTableProps) {
             variant="outline"
             disabled={page === 1}
             onClick={() => setPage((value) => value - 1)}>
-            
+
             Previous
           </Button>
           <span className="px-2 py-1">
@@ -150,7 +152,7 @@ export function AdminDataTable({ entity }: AdminDataTableProps) {
             variant="outline"
             disabled={page === totalPages}
             onClick={() => setPage((value) => value + 1)}>
-            
+
             Next
           </Button>
         </div>
@@ -163,7 +165,6 @@ function RecordRow({
   selected,
   onSelect,
   onOpen
-
 
 
 
@@ -181,7 +182,7 @@ function RecordRow({
           checked={selected}
           onChange={(event) => onSelect(event.target.checked)}
           aria-label={`Select ${record.name}`} />
-        
+
       </TableCell>
       <TableCell>
         <p className="font-medium">{record.name}</p>

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react';
 import {
   CheckCircle2,
@@ -6,17 +8,17 @@ import {
   LockKeyhole,
   Smartphone } from
 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import { Event, formatNaira } from '../data/events';
-import { Button } from './ui/Button';
+import { useRouter } from 'next/navigation';
+import { Event, formatNaira } from '@/data/events';
+import { Button } from '@/components/ui/Button';
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle } from
-'./ui/Dialog';
-import { Input } from './ui/Input';
+'@/components/ui/Dialog';
+import { Input } from '@/components/ui/Input';
 type CheckoutDialogProps = {
   event: Event;
   quantity: number;
@@ -51,20 +53,19 @@ export function CheckoutDialog({
   open,
   onOpenChange
 }: CheckoutDialogProps) {
-  const navigate = useNavigate();
+  const router = useRouter();
   const [method, setMethod] = useState('card');
   const [isPaying, setIsPaying] = useState(false);
   function completePayment() {
     setIsPaying(true);
     window.setTimeout(() => {
       onOpenChange(false);
-      navigate('/confirmation', {
-        state: {
-          eventId: event.id,
-          quantity,
-          total
-        }
+      const params = new URLSearchParams({
+        eventId: event.id,
+        quantity: String(quantity),
+        total: String(total)
       });
+      router.push(`/confirmation?${params.toString()}`);
       setIsPaying(false);
     }, 900);
   }
@@ -104,12 +105,12 @@ export function CheckoutDialog({
                   type="button"
                   onClick={() => setMethod(option.id)}
                   className={`rounded-xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 ${selected ? 'border-slate-950 bg-slate-950 text-white' : 'border-slate-200 bg-white hover:border-slate-400'}`}>
-                  
+
                   <Icon size={18} />
                   <p className="mt-3 text-sm font-semibold">{option.label}</p>
                   <p
                     className={`mt-1 text-xs ${selected ? 'text-slate-300' : 'text-slate-500'}`}>
-                    
+
                     {option.description}
                   </p>
                 </button>);
@@ -124,7 +125,7 @@ export function CheckoutDialog({
             aria-label="Card number"
             placeholder="Card number"
             inputMode="numeric" />
-          
+
             <div className="grid grid-cols-2 gap-3">
               <Input aria-label="Expiry date" placeholder="MM / YY" />
               <Input aria-label="CVV" placeholder="CVV" inputMode="numeric" />
@@ -147,7 +148,7 @@ export function CheckoutDialog({
           size="lg"
           onClick={completePayment}
           disabled={isPaying}>
-          
+
           {isPaying ?
           'Confirming payment…' :
           `Pay ${formatNaira(total)} with Paystack`}

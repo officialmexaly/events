@@ -14,7 +14,7 @@ import {
   Undo2,
   Users } from
 'lucide-react';
-import { AdminEntity } from './AdminProvider';
+import { AdminEntity } from '@/components/AdminProvider';
 
 export type AdminNavItem = {
   label: string;
