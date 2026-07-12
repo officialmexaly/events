@@ -1,32 +1,32 @@
-import React, { useMemo, useState, memo, Component } from 'react';
+"use client";
+
+import { useMemo, useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
   CalendarCheck2,
-  Check,
   Handshake,
   MapPin,
   Search,
-  ShieldCheck,
-  Sparkles,
-  Ticket } from
+  Sparkles } from
 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
-import { EventCarousel } from '../components/EventCarousel';
-import { EventCard } from '../components/EventCard';
-import { ParallaxScene } from '../components/ParallaxScene';
-import { Button } from '../components/ui/Button';
-import { Input } from '../components/ui/Input';
+import { EventCarousel } from '@/components/EventCarousel';
+import { EventCard } from '@/components/EventCard';
+import { ParallaxScene } from '@/components/ParallaxScene';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue } from
-'../components/ui/Select';
-import { EventCategory, eventLocations, events } from '../data/events';
-import { useScreenInit } from '../useScreenInit.js';
+'@/components/ui/Select';
+import { EventCategory, eventLocations, events } from '@/data/events';
+import { useScreenInit } from '@/lib/useScreenInit';
+
 const categoryOrder: EventCategory[] = [
 'Music',
 'Technology',
@@ -35,7 +35,7 @@ const categoryOrder: EventCategory[] = [
 'Wellness',
 'Business'];
 
-export function HomePage() {
+export function HomeClient() {
   const screenInit = useScreenInit() as {
     query?: string;
   };
@@ -68,7 +68,7 @@ export function HomePage() {
             alt=""
             className="h-full"
             depth="strong" />
-          
+
         </div>
         <div className="relative mx-auto grid min-h-[650px] max-w-7xl items-end gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-20">
           <motion.div
@@ -88,7 +88,7 @@ export function HomePage() {
               duration: 0.55,
               ease: [0.22, 1, 0.36, 1]
             }}>
-            
+
             <p className="mb-5 flex items-center gap-2 text-sm font-medium text-orange-200">
               <Sparkles size={16} /> The new social calendar
             </p>
@@ -104,7 +104,7 @@ export function HomePage() {
               type="button"
               onClick={scrollToFeed}
               className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-orange-300">
-              
+
               <ArrowDown size={17} /> See what’s happening
             </button>
           </motion.div>
@@ -127,7 +127,7 @@ export function HomePage() {
               ease: [0.22, 1, 0.36, 1]
             }}
             className="rounded-2xl bg-white p-3 text-slate-950 shadow-2xl">
-            
+
             <label className="flex h-12 items-center gap-2 rounded-xl px-3 focus-within:bg-slate-50">
               <Search size={18} className="text-slate-400" />
               <Input
@@ -135,7 +135,7 @@ export function HomePage() {
                 onChange={(event) => setQuery(event.target.value)}
                 className="h-auto border-0 p-0 shadow-none focus-visible:ring-0"
                 placeholder="Search music, makers, ideas..." />
-              
+
             </label>
             <Select value={location} onValueChange={setLocation}>
               <SelectTrigger className="mt-2 h-12 border-0">
@@ -152,8 +152,8 @@ export function HomePage() {
               </SelectContent>
             </Select>
             <Link
-              to={`/events${query || location !== 'all' ? `?q=${encodeURIComponent(query)}&location=${encodeURIComponent(location)}` : ''}`}>
-              
+              href={`/events${query || location !== 'all' ? `?q=${encodeURIComponent(query)}&location=${encodeURIComponent(location)}` : ''}`}>
+
               <Button className="mt-2 h-12 w-full">
                 Explore events <ArrowRight size={17} />
               </Button>
@@ -165,7 +165,7 @@ export function HomePage() {
       <section
         id="discover-feed"
         className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        
+
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-sm font-medium text-orange-600">
@@ -175,7 +175,7 @@ export function HomePage() {
               New on your radar.
             </h2>
           </div>
-          <Link to="/events">
+          <Link href="/events">
             <Button variant="outline">
               Browse all events <ArrowRight size={16} />
             </Button>
@@ -260,7 +260,7 @@ export function HomePage() {
               Whether you are looking for a ticket or building the guest list,
               Gatherly keeps the important parts moving.
             </p>
-            <Link to="/events">
+            <Link href="/events">
               <Button className="mt-6">
                 Explore the calendar <ArrowRight size={16} />
               </Button>
@@ -283,7 +283,7 @@ export function HomePage() {
             <li
               key={number}
               className="rounded-2xl border border-slate-200 bg-white p-6">
-              
+
                 <span className="font-mono text-sm text-orange-600">
                   {number}
                 </span>
@@ -302,7 +302,7 @@ export function HomePage() {
             alt=""
             className="h-full"
             depth="strong" />
-          
+
         </div>
         <div className="relative mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_0.85fr] lg:items-center">
           <div>
@@ -316,7 +316,7 @@ export function HomePage() {
               Build pages, sell tickets, see what is working, and give your team
               the tools to run a memorable event day.
             </p>
-            <Link to="/admin">
+            <Link href="/admin">
               <Button className="mt-7 bg-orange-500 hover:bg-orange-600">
                 Open organizer workspace <ArrowRight size={16} />
               </Button>
@@ -332,7 +332,7 @@ export function HomePage() {
             <div
               key={label}
               className="rounded-2xl border border-white/15 bg-white/10 p-5">
-              
+
                 <p className="text-3xl font-semibold">{stat}</p>
                 <p className="mt-1 text-sm text-slate-300">{label}</p>
               </div>
@@ -354,7 +354,7 @@ export function HomePage() {
               Read our digital event magazine—part photo essay, part field
               guide, entirely about being there.
             </p>
-            <Link to="/gallery">
+            <Link href="/gallery">
               <Button className="mt-7">
                 Read the latest issue <ArrowRight size={16} />
               </Button>
@@ -366,7 +366,7 @@ export function HomePage() {
               alt="Crowd illuminated by lights at an outdoor event"
               className="absolute inset-0"
               depth="strong" />
-            
+
           </div>
         </div>
       </section>

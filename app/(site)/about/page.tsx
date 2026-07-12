@@ -1,4 +1,4 @@
-import React from 'react';
+import type { Metadata } from 'next';
 import {
   ArrowRight,
   HeartHandshake,
@@ -6,9 +6,16 @@ import {
   Sparkles,
   UsersRound } from
 'lucide-react';
-import { Link } from 'react-router-dom';
-import { ParallaxScene } from '../components/ParallaxScene';
-import { Button } from '../components/ui/Button';
+import Link from 'next/link';
+import { ParallaxScene } from '@/components/ParallaxScene';
+import { Button } from '@/components/ui/Button';
+
+export const metadata: Metadata = {
+  title: 'About — Gatherly',
+  description:
+    'Gatherly is a home for the experiences that make a city feel alive — and the people bold enough to host them.'
+};
+
 const values = [
 {
   icon: Sparkles,
@@ -48,7 +55,7 @@ const timeline = [
   copy: 'Today, Gatherly helps people find the experiences that stay with them—and gives organizers the tools to make them happen.'
 }];
 
-export function AboutPage() {
+export default function AboutPage() {
   return (
     <main>
       <section className="grid min-h-[540px] bg-slate-950 text-white lg:grid-cols-2">
@@ -70,7 +77,7 @@ export function AboutPage() {
           image="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85"
           alt="Friends smiling together at an event"
           className="min-h-80" />
-        
+
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
@@ -106,7 +113,7 @@ export function AboutPage() {
             <article
               key={label}
               className="rounded-2xl border border-slate-200 bg-white p-6">
-              
+
                 <p className="text-3xl font-semibold tracking-tight">{value}</p>
                 <p className="mt-2 text-sm leading-6 text-slate-500">{label}</p>
               </article>
@@ -125,7 +132,7 @@ export function AboutPage() {
                 <span
                 className="absolute -left-[35px] top-1 flex size-4 rounded-full border-4 border-stone-50 bg-orange-500 sm:-left-[47px]"
                 aria-hidden="true" />
-              
+
                 <div className="grid gap-2 sm:grid-cols-[100px_1fr] sm:gap-7">
                   <p className="font-mono text-sm font-semibold text-orange-700">
                     {item.year}
@@ -149,7 +156,7 @@ export function AboutPage() {
               <article
                 key={value.title}
                 className="rounded-2xl border border-slate-200 bg-white p-6">
-                
+
                 <span className="flex size-11 items-center justify-center rounded-xl bg-orange-100 text-orange-700">
                   <Icon size={20} />
                 </span>
@@ -169,7 +176,7 @@ export function AboutPage() {
               Build an event people will be talking about on Monday.
             </p>
           </div>
-          <Link to="/contact">
+          <Link href="/contact">
             <Button className="bg-slate-950">
               Talk to our team <ArrowRight size={16} />
             </Button>

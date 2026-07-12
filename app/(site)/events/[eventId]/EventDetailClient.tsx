@@ -1,4 +1,6 @@
-import React, { useMemo, useState } from 'react';
+"use client";
+
+import { useMemo, useState } from 'react';
 import {
   CalendarDays,
   ChevronLeft,
@@ -9,26 +11,28 @@ import {
   Share2,
   Users } from
 'lucide-react';
-import { Link, Navigate, useParams } from 'react-router-dom';
-import { CheckoutDialog } from '../components/CheckoutDialog';
-import { Badge } from '../components/ui/Badge';
-import { Button } from '../components/ui/Button';
-import { events, formatNaira } from '../data/events';
-export function EventDetailPage() {
-  const { eventId } = useParams();
-  const event = events.find((item) => item.id === eventId);
+import Link from 'next/link';
+import { CheckoutDialog } from '@/components/CheckoutDialog';
+import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
+import { Event, formatNaira } from '@/data/events';
+
+type EventDetailClientProps = {
+  event: Event;
+};
+
+export function EventDetailClient({ event }: EventDetailClientProps) {
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const total = useMemo(
     () =>
-    event?.tiers.reduce(
+    event.tiers.reduce(
       (sum, tier) => sum + tier.price * (quantities[tier.id] ?? 0),
       0
-    ) ?? 0,
+    ),
     [event, quantities]
   );
   const count = Object.values(quantities).reduce((sum, value) => sum + value, 0);
-  if (!event) return <Navigate to="/" replace />;
   function changeQuantity(tierId: string, delta: number, remaining: number) {
     setQuantities((current) => ({
       ...current,
@@ -42,9 +46,9 @@ export function EventDetailPage() {
     <main className="pb-16">
       <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
         <Link
-          to="/"
+          href="/"
           className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-950">
-          
+
           <ChevronLeft size={16} /> All events
         </Link>
       </div>
@@ -54,7 +58,7 @@ export function EventDetailPage() {
             src={event.image}
             alt={event.imageAlt}
             className="h-72 w-full object-cover lg:h-full" />
-          
+
           <div className="flex flex-col justify-between p-7 sm:p-10">
             <div>
               <div className="flex items-center justify-between">
@@ -66,7 +70,7 @@ export function EventDetailPage() {
                   size="icon"
                   className="text-white hover:bg-white/10 hover:text-white"
                   aria-label="Share event">
-                  
+
                   <Share2 size={18} />
                 </Button>
               </div>
@@ -113,7 +117,7 @@ export function EventDetailPage() {
                 <div
                   key={tier.id}
                   className={`rounded-2xl border p-5 transition ${amount > 0 ? 'border-slate-950 bg-slate-50' : 'border-slate-200 bg-white'}`}>
-                  
+
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
                       <div className="flex flex-wrap gap-2">
@@ -122,7 +126,7 @@ export function EventDetailPage() {
                         <Badge
                           variant="outline"
                           className="border-orange-300 bg-orange-50 text-orange-800">
-                          
+
                             Only {tier.remaining} left
                           </Badge>
                         }
@@ -143,13 +147,13 @@ export function EventDetailPage() {
                         changeQuantity(tier.id, -1, tier.remaining)
                         }
                         aria-label={`Remove one ${tier.name} ticket`}>
-                        
+
                         <Minus size={15} />
                       </Button>
                       <span
                         className="w-8 text-center text-sm font-semibold"
                         aria-live="polite">
-                        
+
                         {amount}
                       </span>
                       <Button
@@ -160,7 +164,7 @@ export function EventDetailPage() {
                         changeQuantity(tier.id, 1, tier.remaining)
                         }
                         aria-label={`Add one ${tier.name} ticket`}>
-                        
+
                         <Plus size={15} />
                       </Button>
                     </div>
@@ -198,7 +202,7 @@ export function EventDetailPage() {
             size="lg"
             disabled={count === 0}
             onClick={() => setCheckoutOpen(true)}>
-            
+
             Checkout · {count || 0} ticket{count === 1 ? '' : 's'}
           </Button>
           <p className="mt-4 flex gap-2 text-xs leading-5 text-slate-500">
@@ -213,7 +217,7 @@ export function EventDetailPage() {
         total={total}
         open={checkoutOpen}
         onOpenChange={setCheckoutOpen} />
-      
+
     </main>);
 
 }

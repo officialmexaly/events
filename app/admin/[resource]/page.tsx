@@ -1,10 +1,17 @@
 import React from 'react';
-import { useLocation } from 'react-router-dom';
-import { AdminDataTable } from '../components/AdminDataTable';
-import { entityMeta, getEntityFromPath } from '../components/adminConfig';
-export function AdminListPage() {
-  const location = useLocation();
-  const entity = getEntityFromPath(location.pathname) ?? 'events';
+import { notFound } from 'next/navigation';
+import { AdminDataTable } from '@/components/AdminDataTable';
+import { entityMeta } from '@/components/adminConfig';
+import { resolveEntity } from '../_lib/resource';
+
+export default async function AdminListPage({
+  params
+}: {
+  params: Promise<{resource: string;}>;
+}) {
+  const { resource } = await params;
+  const entity = resolveEntity(resource);
+  if (!entity) notFound();
   const meta = entityMeta[entity];
   return (
     <main className="min-h-[calc(100vh-64px)] bg-slate-100 p-4 sm:p-8">

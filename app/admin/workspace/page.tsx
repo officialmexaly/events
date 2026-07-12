@@ -1,8 +1,11 @@
+"use client";
+
 import React from 'react';
 import { ArrowRight, Building2, Megaphone, Settings, Users } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { useAdminData } from '../components/AdminProvider';
-import { Button } from '../components/ui/Button';
+import Link from 'next/link';
+import { useAdminData } from '@/components/AdminProvider';
+import { Button } from '@/components/ui/Button';
+
 const shortcuts = [
 {
   label: 'Team members',
@@ -29,7 +32,7 @@ const shortcuts = [
   icon: Settings
 }];
 
-export function AdminWorkspacePage() {
+export default function AdminWorkspacePage() {
   const { records } = useAdminData();
   return (
     <main className="min-h-[calc(100vh-64px)] bg-slate-100 p-4 sm:p-8">
@@ -55,7 +58,7 @@ export function AdminWorkspacePage() {
           <article
             key={label as string}
             className="rounded-2xl border border-slate-200 bg-white p-5">
-            
+
               <p className="text-2xl font-semibold">{value}</p>
               <p className="mt-1 font-medium">{label}</p>
               <p className="mt-1 text-sm text-slate-500">{copy}</p>
@@ -70,7 +73,7 @@ export function AdminWorkspacePage() {
                 Jump into common workspace tasks.
               </p>
             </div>
-            <Link to="/admin/settings">
+            <Link href="/admin/settings">
               <Button variant="outline" size="sm">
                 Settings
               </Button>
@@ -82,9 +85,9 @@ export function AdminWorkspacePage() {
               return (
                 <Link
                   key={shortcut.to}
-                  to={shortcut.to}
+                  href={shortcut.to}
                   className="group rounded-2xl border border-slate-200 bg-white p-6 hover:border-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950">
-                  
+
                   <span className="flex size-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
                     <Icon size={19} />
                   </span>

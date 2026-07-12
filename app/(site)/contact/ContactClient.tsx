@@ -1,8 +1,11 @@
-import React, { useState } from 'react';
+"use client";
+
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { CheckCircle2, Mail, MapPin, MessageCircle } from 'lucide-react';
-import { Button } from '../components/ui/Button';
-import { Input } from '../components/ui/Input';
-export function ContactPage() {
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
+
+export function ContactClient() {
   const [submitted, setSubmitted] = useState(false);
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -69,7 +72,7 @@ export function ContactPage() {
               className="mt-6"
               variant="outline"
               onClick={() => setSubmitted(false)}>
-              
+
                 Send another message
               </Button>
             </div> :
@@ -88,7 +91,7 @@ export function ContactPage() {
                   name="firstName"
                   autoComplete="given-name"
                   placeholder="Ada" />
-                
+
                 </Field>
                 <Field label="Last name">
                   <Input
@@ -96,7 +99,7 @@ export function ContactPage() {
                   name="lastName"
                   autoComplete="family-name"
                   placeholder="Okafor" />
-                
+
                 </Field>
                 <Field label="Email" className="sm:col-span-2">
                   <Input
@@ -105,14 +108,14 @@ export function ContactPage() {
                   name="email"
                   autoComplete="email"
                   placeholder="ada@example.com" />
-                
+
                 </Field>
                 <Field label="I’m reaching out about" className="sm:col-span-2">
                   <select
                   name="topic"
                   className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
                   defaultValue="">
-                  
+
                     <option value="" disabled>
                       Select a topic
                     </option>
@@ -129,7 +132,7 @@ export function ContactPage() {
                   rows={5}
                   placeholder="Tell us a little more…"
                   className="flex w-full resize-none rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
-                
+
                 </Field>
               </div>
               <Button type="submit" size="lg" className="mt-7 w-full sm:w-auto">
@@ -142,11 +145,13 @@ export function ContactPage() {
     </main>);
 
 }
+
 type FieldProps = {
   label: string;
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
 };
+
 function Field({ label, children, className = '' }: FieldProps) {
   return (
     <label className={`grid gap-2 text-sm font-medium ${className}`}>

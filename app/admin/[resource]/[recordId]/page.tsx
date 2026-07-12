@@ -1,19 +1,25 @@
-import React, { FormEvent, useEffect, useState } from 'react';
+"use client";
+
+import React, { FormEvent, use, useEffect, useState } from 'react';
 import { ArrowLeft, Save, Trash2 } from 'lucide-react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
-import {
-  AdminEntity,
-  AdminRecord,
-  useAdminData } from
-'../components/AdminProvider';
-import { entityMeta } from '../components/adminConfig';
-import { Button } from '../components/ui/Button';
-import { Input } from '../components/ui/Input';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/Tabs';
-export function AdminDetailPage() {
-  const { entity: entityParam, recordId } = useParams();
-  const entity = (entityParam ?? 'events') as AdminEntity;
-  const navigate = useNavigate();
+import Link from 'next/link';
+import { notFound, useRouter } from 'next/navigation';
+import { AdminRecord, useAdminData } from '@/components/AdminProvider';
+import { entityMeta } from '@/components/adminConfig';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs';
+import { resolveEntity } from '../../_lib/resource';
+
+export default function AdminDetailPage({
+  params
+}: {
+  params: Promise<{resource: string;recordId: string;}>;
+}) {
+  const { resource, recordId } = use(params);
+  const entity = resolveEntity(resource);
+  if (!entity) notFound();
+  const router = useRouter();
   const { records, updateRecord, deleteRecord } = useAdminData();
   const record = records[entity]?.find((item) => item.id === recordId);
   const [draft, setDraft] = useState<AdminRecord | null>(record ?? null);
@@ -25,9 +31,9 @@ export function AdminDetailPage() {
         <div className="mx-auto max-w-4xl rounded-2xl bg-white p-10 text-center">
           <h1 className="text-xl font-semibold">Record not found</h1>
           <Link
-          to={`/admin/${entity}`}
+          href={`/admin/${resource}`}
           className="mt-4 inline-block text-sm font-medium underline">
-          
+
             Back to {meta.plural}
           </Link>
         </div>
@@ -45,11 +51,12 @@ export function AdminDetailPage() {
   }
   function save(event: FormEvent) {
     event.preventDefault();
-    updateRecord(entity, record.id, draft);
+    if (!draft) return;
+    updateRecord(entity!, record!.id, draft);
   }
   function remove() {
-    deleteRecord(entity, record.id);
-    navigate(`/admin/${entity}`);
+    deleteRecord(entity!, record!.id);
+    router.push(`/admin/${resource}`);
   }
   return (
     <main className="min-h-[calc(100vh-64px)] bg-slate-100 p-4 sm:p-8">
@@ -57,9 +64,9 @@ export function AdminDetailPage() {
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <Link
-              to={`/admin/${entity}`}
+              href={`/admin/${resource}`}
               className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-950">
-              
+
               <ArrowLeft size={16} /> {meta.plural}
             </Link>
             <p className="mt-5 text-sm font-medium text-orange-600">
@@ -86,7 +93,7 @@ export function AdminDetailPage() {
           <TabsList
             variant="line"
             className="w-full justify-start overflow-x-auto">
-            
+
             <TabsTrigger value="details">Details</TabsTrigger>
             <TabsTrigger value="settings">Settings</TabsTrigger>
             <TabsTrigger value="activity">Activity</TabsTrigger>
@@ -100,7 +107,7 @@ export function AdminDetailPage() {
                     <Input
                       value={draft.name}
                       onChange={(event) => setField('name', event.target.value)} />
-                    
+
                   </Field>
                   <Field label="Status">
                     <select
@@ -109,7 +116,7 @@ export function AdminDetailPage() {
                       setField('status', event.target.value)
                       }
                       className="h-9 rounded-md border border-input bg-transparent px-3 text-sm">
-                      
+
                       <option>Draft</option>
                       <option>Active</option>
                       <option>Published</option>
@@ -124,7 +131,7 @@ export function AdminDetailPage() {
                       onChange={(event) =>
                       setField('subtitle', event.target.value)
                       } />
-                    
+
                   </Field>
                   <Field label="Value">
                     <Input
@@ -132,7 +139,7 @@ export function AdminDetailPage() {
                       onChange={(event) =>
                       setField('value', event.target.value)
                       } />
-                    
+
                   </Field>
                   <Field label="Internal reference">
                     <Input value={draft.id} disabled />
@@ -146,7 +153,7 @@ export function AdminDetailPage() {
                       rows={5}
                       className="resize-none rounded-md border border-input bg-transparent px-3 py-2 text-sm"
                       placeholder={`Add a note about this ${meta.singular}`} />
-                    
+
                   </Field>
                 </div>
               </div>
@@ -181,7 +188,7 @@ export function AdminDetailPage() {
                   <Input
                     value={draft.owner ?? 'Studio Nine'}
                     onChange={(event) => setField('owner', event.target.value)} />
-                  
+
                 </Field>
                 <Field label="Visibility">
                   <select
@@ -190,7 +197,7 @@ export function AdminDetailPage() {
                     setField('visibility', event.target.value)
                     }
                     className="h-9 rounded-md border border-input bg-transparent px-3 text-sm">
-                    
+
                     <option>Internal</option>
                     <option>Public</option>
                     <option>Private</option>
@@ -202,14 +209,14 @@ export function AdminDetailPage() {
                     value={draft.email ?? ''}
                     onChange={(event) => setField('email', event.target.value)}
                     placeholder="team@example.com" />
-                  
+
                 </Field>
                 <Field label="Tags">
                   <Input
                     value={draft.tags ?? ''}
                     onChange={(event) => setField('tags', event.target.value)}
                     placeholder="VIP, priority, partner" />
-                  
+
                 </Field>
               </div>
             </section>

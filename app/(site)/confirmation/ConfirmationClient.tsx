@@ -1,4 +1,6 @@
-import React from 'react';
+"use client";
+
+import { useEffect } from 'react';
 import {
   CalendarPlus,
   CheckCircle2,
@@ -6,21 +8,37 @@ import {
   MapPin,
   Ticket } from
 'lucide-react';
-import { Link, Navigate, useLocation } from 'react-router-dom';
-import { QRCode } from '../components/QRCode';
-import { Badge } from '../components/ui/Badge';
-import { Button } from '../components/ui/Button';
-import { events, formatNaira } from '../data/events';
-type ConfirmationState = {
-  eventId: string;
-  quantity: number;
-  total: number;
-};
-export function ConfirmationPage() {
-  const location = useLocation();
-  const state = location.state as ConfirmationState | null;
-  const event = events.find((item) => item.id === state?.eventId);
-  if (!event || !state) return <Navigate to="/" replace />;
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { QRCode } from '@/components/QRCode';
+import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
+import { events, formatNaira } from '@/data/events';
+
+export function ConfirmationClient() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const eventId = searchParams.get('eventId');
+  const quantityParam = searchParams.get('quantity');
+  const totalParam = searchParams.get('total');
+  const quantity = quantityParam !== null ? Number(quantityParam) : null;
+  const total = totalParam !== null ? Number(totalParam) : null;
+  const event = events.find((item) => item.id === eventId);
+  const isValid =
+  Boolean(event) &&
+  quantity !== null &&
+  !Number.isNaN(quantity) &&
+  total !== null &&
+  !Number.isNaN(total);
+
+  useEffect(() => {
+    if (!isValid) {
+      router.replace('/');
+    }
+  }, [isValid, router]);
+
+  if (!event || quantity === null || total === null || !isValid) return null;
+
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20">
       <div className="text-center">
@@ -71,7 +89,7 @@ export function ConfirmationPage() {
               <div>
                 <p className="text-slate-500">Tickets</p>
                 <p className="mt-1 font-semibold">
-                  {state.quantity} ticket{state.quantity !== 1 ? 's' : ''}
+                  {quantity} ticket{quantity !== 1 ? 's' : ''}
                 </p>
               </div>
             </div>
@@ -91,7 +109,7 @@ export function ConfirmationPage() {
         </div>
       </section>
       <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
-        <Link to="/profile">
+        <Link href="/profile">
           <Button size="lg">
             <Download size={17} /> View my tickets
           </Button>
@@ -99,14 +117,14 @@ export function ConfirmationPage() {
         <Button size="lg" variant="outline">
           <CalendarPlus size={17} /> Add to calendar
         </Button>
-        <Link to="/">
+        <Link href="/">
           <Button size="lg" variant="ghost">
             Discover more events
           </Button>
         </Link>
       </div>
       <p className="mt-8 text-center text-sm text-slate-500">
-        Amount simulated: {formatNaira(state.total)} · Confirmation sent to
+        Amount simulated: {formatNaira(total)} · Confirmation sent to
         hello@example.com
       </p>
     </main>);

@@ -9,9 +9,9 @@ import {
   TicketCheck,
   Users } from
 'lucide-react';
-import { Link } from 'react-router-dom';
-import { Badge } from '../components/ui/Badge';
-import { Button } from '../components/ui/Button';
+import Link from 'next/link';
+import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
 import {
   Table,
   TableBody,
@@ -19,8 +19,9 @@ import {
   TableHead,
   TableHeader,
   TableRow } from
-'../components/ui/Table';
-import { events, formatNaira } from '../data/events';
+'@/components/ui/Table';
+import { events, formatNaira } from '@/data/events';
+
 const salesPoints = [22, 36, 27, 48, 45, 66, 58, 79, 72, 94, 85, 108];
 const attendees = [
 {
@@ -48,7 +49,7 @@ const attendees = [
   status: 'Not checked in'
 }];
 
-export function AdminDashboardPage() {
+export default function AdminDashboardPage() {
   const currentEvent = events[0];
   return (
     <main className="min-h-[calc(100vh-64px)] bg-slate-50">
@@ -73,35 +74,35 @@ export function AdminDashboardPage() {
         <section
           className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
           aria-label="Performance summary">
-          
+
           <MetricCard
             icon={TicketCheck}
             label="Tickets sold"
             value="1,248"
             change="+12.5%"
             tone="orange" />
-          
+
           <MetricCard
             icon={CircleDollarSign}
             label="Gross revenue"
             value={formatNaira(18450000)}
             change="+18.2%"
             tone="violet" />
-          
+
           <MetricCard
             icon={Users}
             label="Total attendees"
             value="1,104"
             change="+8.4%"
             tone="emerald" />
-          
+
           <MetricCard
             icon={CheckCircle2}
             label="Check-in rate"
             value="88.5%"
             change="+4.2%"
             tone="blue" />
-          
+
         </section>
 
         <section className="mt-8 grid gap-6 lg:grid-cols-[1.55fr_0.8fr]">
@@ -116,7 +117,7 @@ export function AdminDashboardPage() {
               <select
                 aria-label="Sales overview period"
                 className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-sm text-slate-600">
-                
+
                 <option>Last 12 weeks</option>
                 <option>Last 30 days</option>
               </select>
@@ -124,12 +125,12 @@ export function AdminDashboardPage() {
             <div
               className="mt-8 flex h-52 items-end gap-2 sm:gap-3"
               aria-label="Sales trend bar chart">
-              
+
               {salesPoints.map((point, index) =>
               <div
                 key={index}
                 className="group flex flex-1 flex-col justify-end">
-                
+
                   <span className="mb-2 hidden rounded bg-slate-950 px-1 py-0.5 text-center text-[10px] text-white group-hover:block">
                     {formatNaira(point * 150000)}
                   </span>
@@ -138,7 +139,7 @@ export function AdminDashboardPage() {
                   style={{
                     height: `${point / 1.15}%`
                   }} />
-                
+
                 </div>
               )}
             </div>
@@ -177,7 +178,7 @@ export function AdminDashboardPage() {
             <Button
               variant="secondary"
               className="mt-6 w-full bg-white text-slate-950 hover:bg-slate-100">
-              
+
               Manage event <ArrowUpRight size={16} />
             </Button>
           </div>
@@ -236,7 +237,7 @@ export function AdminDashboardPage() {
                     'border-emerald-200 bg-emerald-50 text-emerald-700' :
                     'border-slate-200 bg-slate-50 text-slate-600'
                     }>
-                    
+
                       {attendee.status}
                     </Badge>
                   </TableCell>
@@ -245,7 +246,7 @@ export function AdminDashboardPage() {
                     variant="ghost"
                     size="icon"
                     aria-label={`More actions for ${attendee.name}`}>
-                    
+
                       <MoreHorizontal size={17} />
                     </Button>
                   </TableCell>
@@ -255,9 +256,9 @@ export function AdminDashboardPage() {
           </Table>
           <div className="border-t border-slate-100 p-4 text-center">
             <Link
-              to="/"
+              href="/"
               className="text-sm font-medium text-slate-600 hover:text-slate-950">
-              
+
               Open scanner mode for event day
             </Link>
           </div>
@@ -291,7 +292,7 @@ function MetricCard({
       <div className="flex items-start justify-between">
         <span
           className={`flex size-9 items-center justify-center rounded-xl ${styles[tone]}`}>
-          
+
           <Icon size={18} />
         </span>
         <span className="text-xs font-medium text-emerald-600">{change}</span>

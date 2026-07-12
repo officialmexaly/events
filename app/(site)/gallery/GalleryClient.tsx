@@ -1,7 +1,10 @@
-import React, { useEffect, useState, useRef } from 'react';
+"use client";
+
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand, Minimize2 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Button } from '../components/ui/Button';
+import { Button } from '@/components/ui/Button';
+
 type MagazinePage = {
   kicker: string;
   title: string;
@@ -11,6 +14,7 @@ type MagazinePage = {
   caption: string;
   layout: 'cover' | 'feature' | 'essay' | 'closing';
 };
+
 const pages: MagazinePage[] = [
 {
   kicker: 'Issue 04 · The arrival issue',
@@ -19,7 +23,7 @@ const pages: MagazinePage[] = [
   image:
   'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1800&q=90',
   alt: 'Large crowd celebrating at a nighttime festival',
-  caption: 'Lagos, 11 : 48 PM ââðŸ’ª the encore nobody wanted to end',
+  caption: 'Lagos, 11 : 48 PM ââðŸ’ª the encore nobody wanted to end',
   layout: 'cover'
 },
 {
@@ -63,7 +67,7 @@ const pages: MagazinePage[] = [
   layout: 'closing'
 }];
 
-export function GalleryPage() {
+export function GalleryClient() {
   const readerRef = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
@@ -112,7 +116,7 @@ export function GalleryPage() {
       <section
         ref={readerRef}
         className={`${fullscreen ? 'h-full overflow-auto bg-[#ede8dc] p-4 sm:p-10' : 'mx-auto mt-8 max-w-6xl px-4 sm:px-6'}`}>
-        
+
         <div className="mb-4 flex items-center justify-between text-xs font-medium uppercase tracking-widest text-slate-600">
           <span>
             Page {page + 1} / {pages.length}
@@ -158,15 +162,15 @@ export function GalleryPage() {
                 ease: [0.25, 1, 0.5, 1]
               }}
               className={`grid min-h-[620px] ${current.layout === 'cover' || current.layout === 'closing' ? 'lg:grid-cols-[1.1fr_0.9fr]' : 'lg:grid-cols-[0.85fr_1.15fr]'}`}>
-              
+
               <div
                 className={`relative ${current.layout === 'cover' ? 'order-2 lg:order-1' : ''}`}>
-                
+
                 <img
                   src={current.image}
                   alt={current.alt}
                   className="h-full min-h-72 w-full object-cover" />
-                
+
                 <p className="absolute bottom-0 left-0 right-0 bg-slate-950/80 p-4 text-xs leading-5 text-white">
                   {current.caption}
                 </p>
@@ -178,7 +182,7 @@ export function GalleryPage() {
                   </p>
                   <h2
                     className={`mt-7 font-serif font-semibold leading-[0.9] tracking-[-0.055em] ${current.layout === 'cover' ? 'text-5xl sm:text-7xl' : 'text-4xl sm:text-6xl'}`}>
-                    
+
                     {current.title}
                   </h2>
                   <div className="my-8 h-px w-16 bg-slate-950" />
@@ -196,12 +200,12 @@ export function GalleryPage() {
         <nav
           className="mt-5 flex items-center justify-between"
           aria-label="Magazine page navigation">
-          
+
           <Button
             variant="outline"
             disabled={page === 0}
             onClick={() => setPage((value) => value - 1)}>
-            
+
             <ChevronLeft size={17} /> Back
           </Button>
           <div className="flex gap-1">
@@ -220,7 +224,7 @@ export function GalleryPage() {
             variant="outline"
             disabled={page === pages.length - 1}
             onClick={() => setPage((value) => value + 1)}>
-            
+
             Next <ChevronRight size={17} />
           </Button>
         </nav>

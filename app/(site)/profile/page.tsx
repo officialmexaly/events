@@ -1,19 +1,25 @@
-import React from 'react';
+import type { Metadata } from 'next';
 import {
-  CalendarDays,
   ChevronRight,
   Download,
   ReceiptText,
   Settings,
   Ticket } from
 'lucide-react';
-import { Link } from 'react-router-dom';
-import { QRCode } from '../components/QRCode';
-import { Badge } from '../components/ui/Badge';
-import { Button } from '../components/ui/Button';
-import { events, formatNaira } from '../data/events';
+import Link from 'next/link';
+import { QRCode } from '@/components/QRCode';
+import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
+import { events, formatNaira } from '@/data/events';
+
+export const metadata: Metadata = {
+  title: 'My tickets — Gatherly',
+  description: 'Your upcoming events, tickets, and transaction history.'
+};
+
 const upcoming = events[0];
-export function ProfilePage() {
+
+export default function ProfilePage() {
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <div className="flex flex-col justify-between gap-5 border-b border-slate-200 pb-8 sm:flex-row sm:items-end">
@@ -35,9 +41,9 @@ export function ProfilePage() {
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-semibold">Upcoming events</h2>
             <Link
-              to="/"
+              href="/"
               className="text-sm font-medium text-slate-600 hover:text-slate-950">
-              
+
               Explore events
             </Link>
           </div>
@@ -46,7 +52,7 @@ export function ProfilePage() {
               src={upcoming.image}
               alt={upcoming.imageAlt}
               className="h-48 w-full object-cover sm:h-full" />
-            
+
             <div className="flex flex-col justify-between p-5">
               <div>
                 <Badge className={`${upcoming.accent} border-0 text-white`}>
@@ -58,7 +64,7 @@ export function ProfilePage() {
                 </p>
               </div>
               <div className="mt-5 flex flex-wrap gap-2">
-                <Link to={`/events/${upcoming.id}`}>
+                <Link href={`/events/${upcoming.id}`}>
                   <Button size="sm">View event</Button>
                 </Link>
                 <Button size="sm" variant="outline">
@@ -84,7 +90,7 @@ export function ProfilePage() {
             <div
               key={transaction.title}
               className="flex items-center gap-4 p-4 sm:p-5">
-              
+
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
                   <ReceiptText size={18} />
                 </span>
@@ -103,7 +109,7 @@ export function ProfilePage() {
                   <Badge
                   variant="outline"
                   className="mt-1 border-emerald-200 bg-emerald-50 text-emerald-700">
-                  
+
                     Successful
                   </Badge>
                 </div>
@@ -123,9 +129,9 @@ export function ProfilePage() {
             <QRCode size="small" />
           </div>
           <Link
-            to={`/events/${upcoming.id}`}
+            href={`/events/${upcoming.id}`}
             className="mt-5 flex items-center justify-between text-sm font-medium text-orange-300">
-            
+
             Open ticket <ChevronRight size={16} />
           </Link>
         </aside>

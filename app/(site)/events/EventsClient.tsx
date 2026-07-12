@@ -1,4 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+"use client";
+
+import { useEffect, useMemo, useState } from 'react';
 import {
   CalendarDays,
   ChevronLeft,
@@ -7,18 +9,19 @@ import {
   Search,
   SlidersHorizontal } from
 'lucide-react';
-import { useSearchParams } from 'react-router-dom';
-import { EventCard } from '../components/EventCard';
-import { Button } from '../components/ui/Button';
-import { Input } from '../components/ui/Input';
+import { useSearchParams } from 'next/navigation';
+import { EventCard } from '@/components/EventCard';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue } from
-'../components/ui/Select';
-import { eventLocations, events } from '../data/events';
+'@/components/ui/Select';
+import { eventLocations, events } from '@/data/events';
+
 const categories = [
 'all',
 'Music',
@@ -29,8 +32,9 @@ const categories = [
 'Business'];
 
 const pageSize = 12;
-export function EventsPage() {
-  const [searchParams] = useSearchParams();
+
+export function EventsClient() {
+  const searchParams = useSearchParams();
   const [query, setQuery] = useState(searchParams.get('q') ?? '');
   const [location, setLocation] = useState(
     searchParams.get('location') ?? 'all'
@@ -79,7 +83,7 @@ export function EventsPage() {
       <section
         className="mt-9 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
         aria-label="Event filters">
-        
+
         <div className="grid gap-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <label className="flex h-11 items-center gap-2 rounded-lg border border-slate-200 px-3 focus-within:ring-2 focus-within:ring-slate-950">
             <Search size={17} className="text-slate-400" />
@@ -88,7 +92,7 @@ export function EventsPage() {
               onChange={(event) => setQuery(event.target.value)}
               className="h-auto border-0 p-0 shadow-none focus-visible:ring-0"
               placeholder="Search events or venues" />
-            
+
           </label>
           <Select value={location} onValueChange={setLocation}>
             <SelectTrigger>
@@ -164,7 +168,7 @@ export function EventsPage() {
             setCategory('all');
             setDate('all');
           }}>
-          
+
             Reset filters
           </Button>
         </div>
@@ -173,12 +177,12 @@ export function EventsPage() {
       <nav
         className="mt-10 flex items-center justify-center gap-3"
         aria-label="Event pages">
-        
+
           <Button
           variant="outline"
           disabled={page === 1}
           onClick={() => setPage((current) => current - 1)}>
-          
+
             <ChevronLeft size={16} /> Previous
           </Button>
           <span className="text-sm font-medium">Page {page}</span>
@@ -186,7 +190,7 @@ export function EventsPage() {
           variant="outline"
           disabled={page === totalPages}
           onClick={() => setPage((current) => current + 1)}>
-          
+
             Next <ChevronRight size={16} />
           </Button>
         </nav>
