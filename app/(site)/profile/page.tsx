@@ -7,7 +7,9 @@ import {
   Ticket } from
 'lucide-react';
 import Link from 'next/link';
+import { PageHeroCarousel } from '@/components/PageHeroCarousel';
 import { QRCode } from '@/components/QRCode';
+import { ScrollReveal } from '@/components/ScrollReveal';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { events, formatNaira } from '@/data/events';
@@ -19,23 +21,38 @@ export const metadata: Metadata = {
 
 const upcoming = events[0];
 
+const profileSlides = [
+  {
+    image: upcoming.image,
+    alt: upcoming.imageAlt,
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=85',
+    alt: 'Crowd celebrating at a nighttime event',
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1400&q=85',
+    alt: 'Team planning a creative event together',
+  },
+];
+
 export default function ProfilePage() {
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <div className="flex flex-col justify-between gap-5 border-b border-slate-200 pb-8 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-sm font-medium text-orange-600">Your Gatherly</p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight">
-            Good to see you, Ada.
-          </h1>
-          <p className="mt-2 text-slate-500">
-            Everything you’re looking forward to, in one place.
-          </p>
-        </div>
-        <Button variant="outline">
+      <PageHeroCarousel
+        eyebrow="Your Gatherly"
+        title="Good to see you, Ada."
+        description="Everything you’re looking forward to, in one place."
+        slides={profileSlides}
+      >
+        <Button
+          variant="outline"
+          className="w-fit border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white">
+
           <Settings size={16} /> Account settings
         </Button>
-      </div>
+      </PageHeroCarousel>
+      <ScrollReveal>
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_290px]">
         <section>
           <div className="flex items-center justify-between">
@@ -136,6 +153,7 @@ export default function ProfilePage() {
           </Link>
         </aside>
       </div>
+      </ScrollReveal>
     </main>);
 
 }

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand, Minimize2 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
+import { PageHeroCarousel } from '@/components/PageHeroCarousel';
 
 type MagazinePage = {
   kicker: string;
@@ -67,6 +68,21 @@ const pages: MagazinePage[] = [
   layout: 'closing'
 }];
 
+const gallerySlides = [
+  {
+    image: pages[0].image,
+    alt: pages[0].alt,
+  },
+  {
+    image: pages[1].image,
+    alt: pages[1].alt,
+  },
+  {
+    image: pages[3].image,
+    alt: pages[3].alt,
+  },
+];
+
 export function GalleryClient() {
   const readerRef = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
@@ -99,20 +115,14 @@ export function GalleryClient() {
     await readerRef.current?.requestFullscreen();
   }
   return (
-    <main className="bg-[#ede8dc] py-8 sm:py-14">
-      <section className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="border-y border-slate-950 py-5 text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.28em]">
-            Gatherly Journal · Issue 04 · 2026
-          </p>
-          <h1 className="mt-2 text-5xl font-semibold tracking-[-0.06em] sm:text-7xl">
-            THE GATHERLY
-          </h1>
-          <p className="mt-2 font-serif text-lg italic">
-            A magazine for people who go.
-          </p>
-        </div>
-      </section>
+    <main className="bg-[#ede8dc] pb-8 sm:pb-14">
+      <PageHeroCarousel
+        variant="banner"
+        eyebrow="Gatherly Journal · Issue 04 · 2026"
+        title="THE GATHERLY"
+        description="A magazine for people who go."
+        slides={gallerySlides}
+      />
       <section
         ref={readerRef}
         className={`${fullscreen ? 'h-full overflow-auto bg-[#ede8dc] p-4 sm:p-10' : 'mx-auto mt-8 max-w-6xl px-4 sm:px-6'}`}>

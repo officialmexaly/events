@@ -9,7 +9,7 @@ type EventCardProps = {
 export function EventCard({ event }: EventCardProps) {
   const lowestPrice = Math.min(...event.tiers.map((tier) => tier.price));
   return (
-    <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
+    <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
       <Link
         href={`/events/${event.id}`}
         className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950">

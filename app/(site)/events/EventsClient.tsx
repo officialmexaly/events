@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   CalendarDays,
   ChevronLeft,
@@ -11,6 +11,8 @@ import {
 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { EventCard } from '@/components/EventCard';
+import { PageHeroCarousel } from '@/components/PageHeroCarousel';
+import { ScrollReveal } from '@/components/ScrollReveal';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import {
@@ -32,6 +34,21 @@ const categories = [
 'Business'];
 
 const pageSize = 12;
+
+const eventsSlides = [
+  {
+    image: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=85',
+    alt: 'Crowd enjoying a live music performance',
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1400&q=85',
+    alt: 'Audience with hands raised at a concert',
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1400&q=85',
+    alt: 'People talking in a bright creative space',
+  },
+];
 
 export function EventsClient() {
   const searchParams = useSearchParams();
@@ -60,28 +77,39 @@ export function EventsClient() {
   );
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const visibleEvents = filtered.slice((page - 1) * pageSize, page * pageSize);
-  useEffect(() => setPage(1), [query, location, category, date]);
-  useEffect(() => {
+
+  // Reset pagination whenever any filter changes, and re-sync local filter
+  // state whenever the URL's search params change (e.g. browser back/forward,
+  // or navigating in via a link with different ?q=/location=/category=).
+  // Adjusted during render (React's recommended pattern for resetting state
+  // in response to a changing value) rather than in a useEffect, which would
+  // cause an extra cascading render on every change.
+  const filterKey = `${query}|${location}|${category}|${date}`;
+  const [lastFilterKey, setLastFilterKey] = useState(filterKey);
+  if (filterKey !== lastFilterKey) {
+    setLastFilterKey(filterKey);
+    setPage(1);
+  }
+  const searchParamsKey = searchParams.toString();
+  const [lastSearchParamsKey, setLastSearchParamsKey] = useState(searchParamsKey);
+  if (searchParamsKey !== lastSearchParamsKey) {
+    setLastSearchParamsKey(searchParamsKey);
     setQuery(searchParams.get('q') ?? '');
     setLocation(searchParams.get('location') ?? 'all');
     setCategory(searchParams.get('category') ?? 'all');
-  }, [searchParams]);
+  }
   return (
-    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
-      <div className="max-w-2xl">
-        <p className="text-sm font-medium text-orange-600">
-          Browse the calendar
-        </p>
-        <h1 className="mt-1 text-4xl font-semibold tracking-tight sm:text-5xl">
-          Every kind of plan, everywhere.
-        </h1>
-        <p className="mt-4 leading-7 text-slate-600">
-          More than 540 experiences across {eventLocations.length} cities. Find
-          your next one.
-        </p>
-      </div>
+    <main>
+      <PageHeroCarousel
+        eyebrow="Browse the calendar"
+        title="Every kind of plan, everywhere."
+        description={`More than 540 experiences across ${eventLocations.length} cities. Find your next one.`}
+        slides={eventsSlides}
+      />
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+      <ScrollReveal>
       <section
-        className="mt-9 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+        className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
         aria-label="Event filters">
 
         <div className="grid gap-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
@@ -137,6 +165,8 @@ export function EventsClient() {
           </Select>
         </div>
       </section>
+      </ScrollReveal>
+      <ScrollReveal>
       <div className="mt-8 flex items-center justify-between">
         <p className="text-sm text-slate-500">
           <span className="font-semibold text-slate-950">
@@ -195,6 +225,8 @@ export function EventsClient() {
           </Button>
         </nav>
       }
+      </ScrollReveal>
+      </div>
     </main>);
 
 }

@@ -13,6 +13,7 @@ import {
 'lucide-react';
 import Link from 'next/link';
 import { CheckoutDialog } from '@/components/CheckoutDialog';
+import { ScrollReveal } from '@/components/ScrollReveal';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Event, formatNaira } from '@/data/events';
@@ -57,7 +58,7 @@ export function EventDetailClient({ event }: EventDetailClientProps) {
           <img
             src={event.image}
             alt={event.imageAlt}
-            className="h-72 w-full object-cover lg:h-full" />
+            className="h-80 w-full object-cover lg:h-full" />
 
           <div className="flex flex-col justify-between p-7 sm:p-10">
             <div>
@@ -95,6 +96,7 @@ export function EventDetailClient({ event }: EventDetailClientProps) {
         </div>
       </section>
       <section className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_390px]">
+        <ScrollReveal>
         <div>
           <div className="flex items-center gap-2">
             <span className="flex size-8 items-center justify-center rounded-full bg-orange-100 text-orange-700">
@@ -174,6 +176,7 @@ export function EventDetailClient({ event }: EventDetailClientProps) {
             })}
           </div>
         </div>
+        </ScrollReveal>
         <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:sticky lg:top-24">
           <h2 className="font-semibold">Order summary</h2>
           <div className="mt-5 space-y-3 border-b border-slate-100 pb-5 text-sm">

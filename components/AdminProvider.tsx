@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState, createContext, useContext } from 'react';
+import React, { useCallback, useMemo, useState, createContext, useContext } from 'react';
 import { events } from '@/data/events';
 export type AdminEntity =
 'events' |
@@ -21,7 +21,27 @@ export type AdminRecord = {
   status: string;
   value: string;
   updated: string;
-  [key: string]: string;
+
+  // Optional richer fields consumed by the Gatherly Studio bespoke page
+  // components (EventsListView, EventEditForm, AudienceCrmView,
+  // SalesRevenueView, etc). The generic AdminDataTable / detail-page
+  // scaffold never reads these, so they're purely additive.
+  startDate?: string;
+  endDate?: string;
+  venueName?: string;
+  capacity?: number;
+  attendeeCount?: number;
+  ticketPrice?: number;
+  revenue?: number;
+  eventName?: string;
+  ticketType?: string;
+  checkInStatus?: 'checked-in' | 'not-checked-in';
+  email?: string;
+  amount?: number;
+  paymentStatus?: 'paid' | 'pending' | 'refunded';
+  ticketTiersJson?: string;
+
+  [key: string]: string | number | undefined;
 };
 type AdminContextValue = {
   records: Record<AdminEntity, AdminRecord[]>;
@@ -38,17 +58,33 @@ type AdminContextValue = {
 };
 const AdminContext = createContext<AdminContextValue | null>(null);
 const seed: Record<AdminEntity, AdminRecord[]> = {
-  events: events.slice(0, 20).map((event, index) => ({
-    id: event.id,
-    name: event.title,
-    subtitle: `${event.date} · ${event.location}`,
-    status: index % 5 === 0 ? 'Draft' : 'Published',
-    value: `${120 + index * 43} sold`,
-    updated: 'Today',
-    category: event.category,
-    venue: event.venue,
-    date: event.date
-  })),
+  events: events.slice(0, 20).map((event, index) => {
+    const ticketPrice = event.tiers[0]?.price ?? 0;
+    const capacity = event.attendees + event.tiers.reduce((sum, tier) => sum + tier.remaining, 0);
+    const revenue = event.tiers.reduce(
+      (sum, tier) => sum + tier.price * Math.max(capacity - tier.remaining, 0),
+      0
+    );
+    return {
+      id: event.id,
+      name: event.title,
+      subtitle: `${event.date} · ${event.location}`,
+      status: index % 5 === 0 ? 'Draft' : 'Published',
+      value: `${120 + index * 43} sold`,
+      updated: 'Today',
+      category: event.category,
+      venue: event.venue,
+      date: event.date,
+      startDate: event.date,
+      endDate: event.date,
+      venueName: `${event.venue}, ${event.location}`,
+      capacity,
+      attendeeCount: event.attendees,
+      ticketPrice,
+      revenue,
+      ticketTiersJson: JSON.stringify(event.tiers)
+    };
+  }),
   'ticket-types': [
   {
     id: 'ticket-standard',
@@ -97,7 +133,11 @@ const seed: Record<AdminEntity, AdminRecord[]> = {
     status: 'Paid',
     value: '₦24,000',
     updated: '4 mins ago',
-    email: 'ada@example.com'
+    email: 'ada@example.com',
+    eventName: 'Lagos Creative Week',
+    ticketType: 'Standard admission',
+    amount: 24000,
+    paymentStatus: 'paid'
   },
   {
     id: 'GTH-34MB2',
@@ -106,7 +146,37 @@ const seed: Record<AdminEntity, AdminRecord[]> = {
     status: 'Paid',
     value: '₦30,000',
     updated: '18 mins ago',
-    email: 'tunde@example.com'
+    email: 'tunde@example.com',
+    eventName: "Product Lab '25",
+    ticketType: 'Studio pass',
+    amount: 30000,
+    paymentStatus: 'paid'
+  },
+  {
+    id: 'GTH-19KD4',
+    name: 'Ngozi Adeyemi',
+    subtitle: 'Sunday Sounds · 3 tickets',
+    status: 'Pending',
+    value: '₦18,000',
+    updated: '2 mins ago',
+    email: 'ngozi@example.com',
+    eventName: 'Sunday Sounds',
+    ticketType: 'General admission',
+    amount: 18000,
+    paymentStatus: 'pending'
+  },
+  {
+    id: 'GTH-77QW1',
+    name: 'Ifeoma Nwosu',
+    subtitle: 'Lagos Creative Week · 1 ticket',
+    status: 'Refunded',
+    value: '₦12,000',
+    updated: '1 hr ago',
+    email: 'ifeoma@example.com',
+    eventName: 'Lagos Creative Week',
+    ticketType: 'Standard admission',
+    amount: 12000,
+    paymentStatus: 'refunded'
   }],
 
   attendees: [
@@ -117,7 +187,11 @@ const seed: Record<AdminEntity, AdminRecord[]> = {
     status: 'Checked in',
     value: 'Lagos Creative Week',
     updated: 'Today',
-    company: 'Canvas Studio'
+    company: 'Canvas Studio',
+    email: 'maya.okafor@example.com',
+    eventName: 'Lagos Creative Week',
+    ticketType: 'Studio pass',
+    checkInStatus: 'checked-in'
   },
   {
     id: 'att-amara',
@@ -126,7 +200,37 @@ const seed: Record<AdminEntity, AdminRecord[]> = {
     status: 'Registered',
     value: 'Lagos Creative Week',
     updated: 'Today',
-    company: 'Independent'
+    company: 'Independent',
+    email: 'amara.eze@example.com',
+    eventName: 'Lagos Creative Week',
+    ticketType: 'Standard admission',
+    checkInStatus: 'not-checked-in'
+  },
+  {
+    id: 'att-tunde',
+    name: 'Tunde Balogun',
+    subtitle: 'tunde.balogun@example.com · VIP pass',
+    status: 'Checked in',
+    value: "Product Lab '25",
+    updated: 'Today',
+    company: 'Balogun & Co',
+    email: 'tunde.balogun@example.com',
+    eventName: "Product Lab '25",
+    ticketType: 'VIP pass',
+    checkInStatus: 'checked-in'
+  },
+  {
+    id: 'att-ngozi',
+    name: 'Ngozi Adeyemi',
+    subtitle: 'ngozi.adeyemi@example.com · General',
+    status: 'Registered',
+    value: 'Sunday Sounds',
+    updated: 'Yesterday',
+    company: 'Independent',
+    email: 'ngozi.adeyemi@example.com',
+    eventName: 'Sunday Sounds',
+    ticketType: 'General admission',
+    checkInStatus: 'not-checked-in'
   }],
 
   'promo-codes': [
@@ -218,46 +322,52 @@ const seed: Record<AdminEntity, AdminRecord[]> = {
 };
 export function AdminProvider({ children }: {children: React.ReactNode;}) {
   const [records, setRecords] = useState(seed);
-  const value = useMemo<AdminContextValue>(
-    () => ({
-      records,
-      createRecord(entity, record) {
-        const id = `${entity}-${Date.now()}`;
-        setRecords((current) => ({
-          ...current,
-          [entity]: [
-          {
-            ...record,
-            id,
-            updated: 'Just now'
-          },
-          ...current[entity]]
 
-        }));
-        return id;
-      },
-      updateRecord(entity, id, patch) {
-        setRecords((current) => ({
-          ...current,
-          [entity]: current[entity].map((record) =>
-          record.id === id ?
-          {
-            ...record,
-            ...patch,
-            updated: 'Just now'
-          } :
-          record
-          )
-        }));
-      },
-      deleteRecord(entity, id) {
-        setRecords((current) => ({
-          ...current,
-          [entity]: current[entity].filter((record) => record.id !== id)
-        }));
-      }
-    }),
-    [records]
+  // Stable identities (empty deps — these only ever use the functional form
+  // of setRecords, never closing over `records` directly) so consumers that
+  // depend on these functions (e.g. a useEffect dependency array) don't see a
+  // new reference — and re-fire — every time any record changes anywhere.
+  const createRecord = useCallback<AdminContextValue['createRecord']>((entity, record) => {
+    const id = `${entity}-${Date.now()}`;
+    setRecords((current) => ({
+      ...current,
+      [entity]: [
+        {
+          ...record,
+          id,
+          updated: 'Just now'
+        },
+        ...current[entity]
+      ]
+    }));
+    return id;
+  }, []);
+
+  const updateRecord = useCallback<AdminContextValue['updateRecord']>((entity, id, patch) => {
+    setRecords((current) => ({
+      ...current,
+      [entity]: current[entity].map((record) =>
+        record.id === id ?
+        {
+          ...record,
+          ...patch,
+          updated: 'Just now'
+        } :
+        record
+      )
+    }));
+  }, []);
+
+  const deleteRecord = useCallback<AdminContextValue['deleteRecord']>((entity, id) => {
+    setRecords((current) => ({
+      ...current,
+      [entity]: current[entity].filter((record) => record.id !== id)
+    }));
+  }, []);
+
+  const value = useMemo<AdminContextValue>(
+    () => ({ records, createRecord, updateRecord, deleteRecord }),
+    [records, createRecord, updateRecord, deleteRecord]
   );
   return <AdminContext.Provider value={value}>{children}</AdminContext.Provider>;
 }

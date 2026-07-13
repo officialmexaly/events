@@ -2,8 +2,25 @@
 
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { CheckCircle2, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { PageHeroCarousel } from '@/components/PageHeroCarousel';
+import { ScrollReveal } from '@/components/ScrollReveal';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+
+const contactSlides = [
+  {
+    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=85',
+    alt: 'Professionals collaborating around a meeting table',
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1400&q=85',
+    alt: 'Team planning a creative project together',
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1400&q=85',
+    alt: 'People talking in a bright studio space',
+  },
+];
 
 export function ContactClient() {
   const [submitted, setSubmitted] = useState(false);
@@ -12,20 +29,18 @@ export function ContactClient() {
     setSubmitted(true);
   }
   return (
-    <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
+    <main>
+      <PageHeroCarousel
+        eyebrow="Contact Gatherly"
+        title="Let’s make something happen."
+        description="Need help with a ticket, have an event in mind, or want to work together? We would love to hear from you."
+        slides={contactSlides}
+      />
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
+      <ScrollReveal>
       <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
         <section className="lg:pt-5">
-          <p className="text-sm font-medium text-orange-600">
-            Contact Gatherly
-          </p>
-          <h1 className="mt-2 text-5xl font-semibold tracking-[-0.05em]">
-            Let’s make something happen.
-          </h1>
-          <p className="mt-6 max-w-md text-lg leading-8 text-slate-600">
-            Need help with a ticket, have an event in mind, or want to work
-            together? We would love to hear from you.
-          </p>
-          <div className="mt-10 space-y-5">
+          <div className="space-y-5">
             {[
             {
               icon: Mail,
@@ -141,6 +156,8 @@ export function ContactClient() {
             </form>
           }
         </section>
+      </div>
+      </ScrollReveal>
       </div>
     </main>);
 

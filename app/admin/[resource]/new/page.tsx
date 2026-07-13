@@ -1,17 +1,13 @@
 "use client";
 
-import React, { use, useEffect } from 'react';
-import { notFound, useRouter } from 'next/navigation';
+import React, { useEffect } from 'react';
+import { notFound, useParams, useRouter } from 'next/navigation';
 import { useAdminData } from '@/components/AdminProvider';
 import { entityMeta } from '@/components/adminConfig';
 import { resolveEntity } from '../../_lib/resource';
 
-export default function AdminCreatePage({
-  params
-}: {
-  params: Promise<{resource: string;}>;
-}) {
-  const { resource } = use(params);
+export default function AdminCreatePage() {
+  const { resource } = useParams<{ resource: string }>();
   const entity = resolveEntity(resource);
   if (!entity) notFound();
   const router = useRouter();
@@ -27,10 +23,12 @@ export default function AdminCreatePage({
     router.replace(`/admin/${resource}/${id}`);
   }, [createRecord, entity, meta.singular, resource, router]);
   return (
-    <main className="min-h-[calc(100vh-64px)] bg-slate-100 p-8">
-      <p className="text-sm text-slate-500">
-        Preparing your new {meta.singular}…
-      </p>
+    <main className="flex min-h-[calc(100vh-64px)] items-center justify-center">
+      <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.06] px-6 py-5 text-white shadow-[0_24px_60px_-40px_rgba(2,6,23,0.75)] backdrop-blur-xl">
+        <p className="text-sm text-slate-300">
+          Preparing your new {meta.singular}…
+        </p>
+      </div>
     </main>);
 
 }

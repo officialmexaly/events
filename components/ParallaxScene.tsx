@@ -87,7 +87,7 @@ export function ParallaxScene({
         className="absolute -right-20 top-1/4 size-56 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm"
         aria-hidden="true" />
 
-      <span className="absolute inset-0 bg-slate-950/40" aria-hidden="true" />
+      <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.30)_0%,rgba(2,6,23,0.55)_100%)]" aria-hidden="true" />
     </div>);
 
 }

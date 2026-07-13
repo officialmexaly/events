@@ -13,6 +13,7 @@ dist-ssr
 *.local
 .next
 .claude/
+*.tsbuildinfo
 
 # Editor directories and files
 .vscode/*

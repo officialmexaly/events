@@ -6,6 +6,10 @@
 
 /* --- MANAGED FONT IMPORTS END --- */
 
+/* Gatherly Studio admin console typefaces (not managed by the block above) */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
 /* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
 
 /* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
@@ -86,12 +90,151 @@
   --sidebar-border: oklch(0.269 0 0);
   --sidebar-ring: oklch(0.439 0 0);
 }
+
+/* Gatherly Studio admin console theme — scoped so components/ui/* pick it up
+   automatically inside /admin without touching the public site's palette. */
+.admin-theme {
+  --background: #f4f5f7;
+  --foreground: #0b1c30;
+  --card: #fafafa;
+  --card-foreground: #0b1c30;
+  --popover: #fafafa;
+  --popover-foreground: #0b1c30;
+  --primary: #15157d;
+  --primary-foreground: #ffffff;
+  --secondary: #006a62;
+  --secondary-foreground: #ffffff;
+  --muted: #eff4ff;
+  --muted-foreground: #464652;
+  --accent: #e5eeff;
+  --accent-foreground: #15157d;
+  --destructive: #ba1a1a;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #15157d;
+
+  --gs-surface: #f4f5f7;
+  --gs-surface-dim: #cbdbf5;
+  --gs-surface-bright: #f4f5f7;
+  --gs-surface-container-lowest: #fafafa;
+  --gs-surface-container-low: #eff4ff;
+  --gs-surface-container: #e5eeff;
+  --gs-surface-container-high: #dce9ff;
+  --gs-surface-container-highest: #d3e4fe;
+  --gs-on-surface: #0b1c30;
+  --gs-on-surface-variant: #464652;
+  --gs-on-background: #0b1c30;
+  --gs-on-primary: #ffffff;
+  --gs-primary-container: #2b2b93;
+  --gs-on-primary-container: #d6d6ff;
+  --gs-secondary-fixed: #2dd4bf;
+  --gs-outline: #777683;
+  --gs-outline-variant: #c7c5d4;
+  --gs-status-active: #10b981;
+  --gs-status-draft: #f59e0b;
+  --gs-status-cancelled: #ef4444;
+  --gs-slate-surface: #f8fafc;
+  --gs-slate-border: #e2e8f0;
+
+  --gs-shadow-level-1: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --gs-shadow-level-2: 0 12px 24px -8px rgba(21, 21, 125, 0.12);
+  --gs-shadow-level-3: 0 24px 48px -12px rgba(21, 21, 125, 0.28), 0 8px 16px -8px rgba(0, 0, 0, 0.18);
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 28, 48, 0.35) transparent;
+}
+
+/* Dark variant — toggled by adding `dark` alongside `admin-theme` on the
+   admin root element (see app/admin/layout.tsx's theme toggle). */
+.admin-theme.dark {
+  --background: #0b1220;
+  --foreground: #e5eeff;
+  --card: #121a2b;
+  --card-foreground: #e5eeff;
+  --popover: #121a2b;
+  --popover-foreground: #e5eeff;
+  --primary: #4f54b4;
+  --primary-foreground: #ffffff;
+  --secondary: #59dacd;
+  --secondary-foreground: #00201d;
+  --muted: #1b2436;
+  --muted-foreground: #9aa3c0;
+  --accent: #1b2436;
+  --accent-foreground: #c0c1ff;
+  --destructive: #ffb4ab;
+  --destructive-foreground: #690005;
+  --border: #2a3548;
+  --input: #2a3548;
+  --ring: #8b8dff;
+
+  --gs-surface: #0b1220;
+  --gs-surface-dim: #05070d;
+  --gs-surface-bright: #2a3548;
+  --gs-surface-container-lowest: #05070d;
+  --gs-surface-container-low: #10182a;
+  --gs-surface-container: #141d33;
+  --gs-surface-container-high: #1c2740;
+  --gs-surface-container-highest: #26314d;
+  --gs-on-surface: #dde3f5;
+  --gs-on-surface-variant: #c5c6d0;
+  --gs-on-background: #e5eeff;
+  --gs-on-primary: #ffffff;
+  --gs-primary-container: #6266c9;
+  --gs-on-primary-container: #d6d6ff;
+  --gs-secondary-fixed: #2dd4bf;
+  --gs-outline: #90909d;
+  --gs-outline-variant: #46464f;
+  --gs-status-active: #34d399;
+  --gs-status-draft: #fbbf24;
+  --gs-status-cancelled: #f87171;
+  --gs-slate-surface: #141d33;
+  --gs-slate-border: #2a3548;
+
+  /* Neutral black shadows in dark mode — the light theme's indigo-tinted
+     shadows read as depth against a light background, but the same tint
+     shows up as an odd colored glow/bleed against an already-dark page. */
+  --gs-shadow-level-1: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --gs-shadow-level-2: 0 12px 24px -8px rgba(0, 0, 0, 0.5);
+  --gs-shadow-level-3: 0 24px 48px -12px rgba(0, 0, 0, 0.6), 0 8px 16px -8px rgba(0, 0, 0, 0.5);
+
+  scrollbar-color: rgba(229, 238, 255, 0.35) transparent;
+}
+.admin-theme.dark *::-webkit-scrollbar-thumb {
+  background-color: rgba(229, 238, 255, 0.35);
+}
+.admin-theme.dark *::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(229, 238, 255, 0.55);
+}
+.admin-theme *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.admin-theme *::-webkit-scrollbar-track {
+  background: transparent;
+}
+.admin-theme *::-webkit-scrollbar-thumb {
+  background-color: rgba(11, 28, 48, 0.35);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.admin-theme *::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(11, 28, 48, 0.55);
+  background-clip: padding-box;
+}
 @layer base {
   * {
     @apply border-border outline-ring;
   }
   html {
     @apply bg-stone-50;
+    /* Reserve the scrollbar's width permanently so Radix's scroll-lock
+       (Dialog/DropdownMenu/Select/Popover set body to overflow:hidden while
+       open) never changes the viewport width — without this, fixed
+       full-width elements like the admin navbar visibly "expand" by the
+       scrollbar's width for as long as any of those are open. */
+    scrollbar-gutter: stable;
   }
   body {
     @apply min-h-screen bg-background text-foreground antialiased;

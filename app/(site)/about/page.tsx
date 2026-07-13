@@ -7,7 +7,8 @@ import {
   UsersRound } from
 'lucide-react';
 import Link from 'next/link';
-import { ParallaxScene } from '@/components/ParallaxScene';
+import { PageHeroCarousel } from '@/components/PageHeroCarousel';
+import { ScrollReveal } from '@/components/ScrollReveal';
 import { Button } from '@/components/ui/Button';
 
 export const metadata: Metadata = {
@@ -55,32 +56,33 @@ const timeline = [
   copy: 'Today, Gatherly helps people find the experiences that stay with them—and gives organizers the tools to make them happen.'
 }];
 
+const aboutSlides = [
+  {
+    image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85',
+    alt: 'Friends smiling together at an event',
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1400&q=85',
+    alt: 'A crowd enjoying a live cultural event',
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1400&q=85',
+    alt: 'People gathered in a creative studio',
+  },
+];
+
 export default function AboutPage() {
   return (
     <main>
-      <section className="grid min-h-[540px] bg-slate-950 text-white lg:grid-cols-2">
-        <div className="flex items-center px-4 py-16 sm:px-10 lg:px-20">
-          <div className="max-w-xl">
-            <p className="text-sm font-medium text-orange-300">
-              About Gatherly
-            </p>
-            <h1 className="mt-3 text-5xl font-semibold leading-[0.96] tracking-[-0.05em] sm:text-6xl">
-              A better way to be where things are happening.
-            </h1>
-            <p className="mt-7 text-lg leading-8 text-slate-300">
-              Gatherly is a home for the experiences that make a city feel
-              alive—and the people bold enough to host them.
-            </p>
-          </div>
-        </div>
-        <ParallaxScene
-          image="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85"
-          alt="Friends smiling together at an event"
-          className="min-h-80" />
-
-      </section>
+      <PageHeroCarousel
+        eyebrow="About Gatherly"
+        title="A better way to be where things are happening."
+        description="Gatherly is a home for the experiences that make a city feel alive—and the people bold enough to host them."
+        slides={aboutSlides}
+      />
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
+        <ScrollReveal>
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="text-sm font-medium text-orange-600">
@@ -120,7 +122,9 @@ export default function AboutPage() {
             )}
           </div>
         </div>
+        </ScrollReveal>
 
+        <ScrollReveal>
         <div className="mt-16">
           <p className="text-sm font-medium text-orange-600">Our story</p>
           <h2 className="mt-2 text-3xl font-semibold tracking-tight">
@@ -148,7 +152,9 @@ export default function AboutPage() {
             )}
           </ol>
         </div>
+        </ScrollReveal>
 
+        <ScrollReveal>
         <div className="mt-16 grid gap-5 md:grid-cols-3">
           {values.map((value) => {
             const Icon = value.icon;
@@ -166,7 +172,9 @@ export default function AboutPage() {
 
           })}
         </div>
+        </ScrollReveal>
 
+        <ScrollReveal>
         <div className="mt-16 flex flex-col justify-between gap-6 rounded-3xl bg-orange-100 p-8 sm:flex-row sm:items-center sm:p-10">
           <div>
             <h2 className="text-2xl font-semibold">
@@ -182,6 +190,7 @@ export default function AboutPage() {
             </Button>
           </Link>
         </div>
+        </ScrollReveal>
       </section>
     </main>);
 
